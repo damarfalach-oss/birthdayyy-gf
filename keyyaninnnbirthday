@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SAYANGGG HPBDDD YAAAAAKKKK❕❕❕🤍🤍🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 3em;
+}
+
+.section {
+  padding: 20px;
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: red;
+  top: 0;
+  animation: fall 3s linear infinite;
+}
+@keyframes fall {
+  to { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Candle */
+#candle {
+  width: 20px;
+  height: 80px;
+  background: orange;
+  margin: 20px auto;
+  position: relative;
+}
+#flame {
+  width: 20px;
+  height: 20px;
+  background: yellow;
+  border-radius: 50%;
+  position: absolute;
+  top: -20px;
+  animation: flicker 0.2s infinite alternate;
+}
+@keyframes flicker {
+  from { transform: scale(1); }
+  to { transform: scale(1.2); }
+}
+
+/* Hidden surprise */
+#surprise {
+  display: none;
+  font-size: 2em;
+  color: purple;
+}
+
+/* Gift box */
+#gift {
+  width: 100px;
+  height: 100px;
+  background: red;
+  margin: 20px auto;
+  cursor: pointer;
+}
+#gift.open {
+  background: gold;
+}
+
+/* Gallery */
+.gallery img {
+  width: 100px;
+  margin: 5px;
+}
+
+/* Guestbook */
+#guestbookEntries {
+  margin-top: 10px;
+}
+
+/* Fireworks */
+.firework {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  animation: explode 1s ease-out;
+}
+@keyframes explode {
+  to {
+    transform: translate(var(--x), var(--y));
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Happy Birthday!</h1>
+
+<!-- Countdown -->
+<div class="section">
+  <h2>⏳ Countdown</h2>
+  <div id="countdown"></div>
+</div>
+
+<!-- Message -->
+<div class="section">
+  <h2>💌 Message</h2>
+  <p contenteditable="true">Wishing you a day filled with love, laughter, and cake! 🎉</p>
+</div>
+
+<!-- Candle -->
+<div class="section">
+  <h2>🕯️ Blow the Candle</h2>
+  <div id="candle">
+    <div id="flame"></div>
+  </div>
+  <button onclick="blowCandle()">Blow 🎤</button>
+  <div id="surprise">🎁 Surprise! You are amazing! 🎉</div>
+</div>
+
+<!-- Music -->
+<audio autoplay loop controls>
+  <source src="https://www.bensound.com/bensound-music/bensound-celebrate.mp3" type="audio/mp3">
+</audio>
+
+<!-- Gift -->
+<div class="section">
+  <h2>🎁 Open Gift</h2>
+  <div id="gift" onclick="openGift()"></div>
+</div>
+
+<!-- Gallery -->
+<div class="section">
+  <h2>🖼️ Memories</h2>
+  <input type="file" multiple onchange="uploadImages(event)">
+  <div class="gallery" id="gallery"></div>
+</div>
+
+<!-- Guestbook -->
+<div class="section">
+  <h2>📖 Guestbook</h2>
+  <input id="guestInput" placeholder="Write a wish...">
+  <button onclick="addGuest()">Add</button>
+  <div id="guestbookEntries"></div>
+</div>
+
+<script>
+// 🎉 Confetti on load
+for (let i = 0; i < 100; i++) {
+  let conf = document.createElement("div");
+  conf.className = "confetti";
+  conf.style.left = Math.random() * 100 + "vw";
+  conf.style.background = `hsl(${Math.random()*360},100%,50%)`;
+  conf.style.animationDuration = (Math.random()*3+2)+"s";
+  document.body.appendChild(conf);
+}
+
+// ⏳ Countdown
+const target = new Date();
+target.setHours(target.getHours() + 1);
+
+setInterval(() => {
+  const now = new Date();
+  const diff = target - now;
+  const min = Math.floor(diff/60000);
+  const sec = Math.floor((diff%60000)/1000);
+  document.getElementById("countdown").innerText = `${min}m ${sec}s`;
+}, 1000);
+
+// 🕯️ Candle blow
+function blowCandle() {
+  document.getElementById("flame").style.display = "none";
+  document.getElementById("surprise").style.display = "block";
+}
+
+// 🎁 Gift open
+function openGift() {
+  document.getElementById("gift").classList.add("open");
+  alert("🎉 You got a virtual hug!");
+}
+
+// 🖼️ Gallery upload
+function uploadImages(event) {
+  const gallery = document.getElementById("gallery");
+  for (let file of event.target.files) {
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    gallery.appendChild(img);
+  }
+}
+
+// 📖 Guestbook
+let guestCount = 0;
+function addGuest() {
+  const input = document.getElementById("guestInput");
+  const entry = document.createElement("div");
+  entry.innerText = "💖 " + input.value;
+  document.getElementById("guestbookEntries").appendChild(entry);
+  input.value = "";
+  guestCount++;
+
+  if (guestCount === 10) triggerFireworks();
+}
+
+// 🎆 Fireworks
+function triggerFireworks() {
+  for (let i = 0; i < 50; i++) {
+    let fw = document.createElement("div");
+    fw.className = "firework";
+    fw.style.left = "50vw";
+    fw.style.top = "50vh";
+    fw.style.setProperty("--x", (Math.random()*200-100)+"px");
+    fw.style.setProperty("--y", (Math.random()*200-100)+"px");
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1000);
+  }
+}
+</script>
+
+</body>
+</html>
